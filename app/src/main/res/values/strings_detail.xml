@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  详情页 / 编辑表单文案（docs/03 §7/§8、design/paper-study-spec.md §5.2/§5.3）。
+  编号顺序：详情 → 编辑通用 → 字段 → 对话框/提示。
+-->
+<resources>
+
+    <!-- 详情页 -->
+    <string name="detail_edit">编辑</string>
+    <string name="detail_not_found">这本书不存在或已被删除</string>
+    <string name="detail_section_intro">作品简介</string>
+    <string name="detail_section_review">我的评价</string>
+    <string name="detail_intro_empty">暂无简介</string>
+    <string name="detail_restore_official">恢复官方</string>
+    <string name="detail_review_empty">还没有写下读后感。</string>
+    <string name="detail_expand">展开全文 ↓</string>
+    <string name="detail_collapse">收起 ↑</string>
+    <string name="detail_open_source">前往作品原页 ↗</string>
+    <string name="detail_open_source_failed">没有可打开原站的应用</string>
+    <string name="detail_delete">从书架移除</string>
+    <string name="detail_delete_dialog_title">从书架移除《%1$s》？</string>
+    <string name="detail_delete_dialog_message">这本书的评分与评价会一并删除，无法恢复。</string>
+    <string name="detail_delete_confirm">确认移除</string>
+    <string name="detail_cancel">取消</string>
+    <string name="detail_delete_failed">删除失败，请重试</string>
+    <string name="detail_rating_unrated">未评</string>
+    <string name="detail_restored">已恢复官方简介</string>
+    <string name="detail_author_source">%1$s · %2$s</string>
+    <string name="detail_unknown_author">—</string>
+
+    <!-- 编辑 / 新建 -->
+    <string name="edit_saving">保存中…</string>
+    <string name="edit_not_found">这本书不存在或已被删除</string>
+    <string name="edit_discard_title">放弃修改？</string>
+    <string name="edit_discard_message">改动还没有保存。</string>
+    <string name="edit_discard_confirm">放弃</string>
+    <string name="edit_discard_cancel">继续编辑</string>
+    <string name="edit_field_title">书名</string>
+    <string name="edit_field_author">作者</string>
+    <string name="edit_field_source">来源</string>
+    <string name="edit_field_word_count">字数</string>
+    <string name="edit_field_finished">读完日期</string>
+    <string name="edit_field_tags">标签</string>
+    <string name="edit_field_intro">作品简介</string>
+    <string name="edit_field_review">我的评价</string>
+    <string name="edit_word_unit">字</string>
+    <string name="edit_word_preview">≈ %1$s</string>
+    <string name="edit_rating_unrated">未评分</string>
+    <string name="edit_rating_clear">清除</string>
+    <string name="edit_rating_minus">−0.5</string>
+    <string name="edit_rating_plus">+0.5</string>
+    <string name="edit_status_serializing">连载</string>
+    <string name="edit_status_completed">完结</string>
+    <string name="edit_status_unknown">未知</string>
+    <string name="edit_source_placeholder">选择来源</string>
+    <string name="edit_intro_restore">恢复官方简介</string>
+    <string name="edit_intro_official">当前为官方简介</string>
+    <string name="edit_intro_custom">当前为「我的改写」</string>
+    <string name="edit_intro_empty">暂无简介</string>
+    <string name="edit_review_placeholder">还没有写下读后感。</string>
+    <string name="edit_date_pick">选择日期</string>
+    <string name="edit_date_clear">清除日期</string>
+    <string name="edit_date_confirm">确定</string>
+    <string name="edit_date_cancel">取消</string>
+    <string name="edit_date_placeholder">选择读完日期</string>
+    <string name="edit_duplicate_title">可能已存在</string>
+    <string name="edit_duplicate_message">已有一本同来源、同书名、同作者的书。</string>
+    <string name="edit_duplicate_view">查看已有书</string>
+    <string name="edit_duplicate_back">返回修改</string>
+    <string name="edit_save_failed_title">保存失败</string>
+    <string name="edit_error_dismiss">知道了</string>
+
+</resources>

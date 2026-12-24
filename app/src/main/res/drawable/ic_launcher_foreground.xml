@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景：一本摊开的书（书迹）。安全区按 108dp 画布中心 66dp 设计。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#F6D8A8"
+        android:pathData="M27,39 Q42,36 54,44 Q66,36 81,39 L81,71 Q66,68 54,76 Q42,68 27,71 Z" />
+    <path android:fillColor="#FFF7E7"
+        android:pathData="M30,34 Q42,32 53,40 L53,72 Q42,64 30,66 Z M55,40 Q66,32 78,34 L78,66 Q66,64 55,72 Z" />
+    <path android:fillColor="#A53D25"
+        android:pathData="M64,36 L71,34 L71,53 L67.5,50 L64,54 Z M35,52 L45,54 L45,63 L35,61 Z" />
+    <path android:fillColor="#FFF7E7" android:pathData="M37,55 L43,56 L43,57 L40,56.5 L40,60 L39,60 L39,56.5 L37,56 Z" />
+</vector>

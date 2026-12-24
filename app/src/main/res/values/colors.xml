@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 仅用于窗口启动背景与自适应图标；Compose 主题色一律在 ui/theme 包里（docs/03 §1.1）。 -->
+    <color name="novelvault_window_background">#FBFDF9</color>
+    <color name="novelvault_launcher_background">#A53D25</color>
+</resources>

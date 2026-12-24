@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  添加页文案（M4/t8）：docs/03 §9 添加页线框、docs/01 FR-ADD-01~08。
+  编号顺序：框架 → 来源 → 输入 → 动作 → 加载/失败 → 候选。
+-->
+<resources>
+
+    <!-- 框架 -->
+
+    <!-- 来源 -->
+    <string name="add_source_all">全部来源</string>
+    <string name="add_source_pick">选择来源</string>
+    <string name="add_source_all_hint">输入书名，同时搜索起点、番茄、刺猬猫、飞卢和菠萝包</string>
+    <string name="add_loading_sources">正在加载来源…</string>
+
+    <!-- 输入 -->
+    <string name="add_hint_search">输入书名</string>
+    <string name="add_hint_link">粘贴 fanqienovel.com/page/… 链接</string>
+    <string name="add_link_invalid_hint">链接应形如 fanqienovel.com/page/{id}</string>
+    <string name="add_keyword_blank">先输入书名再搜索</string>
+    <string name="add_manual_only_hint">该来源没有在线搜索，请直接手动填写全部字段</string>
+
+    <!-- 动作 -->
+    <string name="add_action_search">获取书籍信息</string>
+    <string name="add_action_parse">解析</string>
+    <string name="add_action_cancel">取消</string>
+    <string name="add_action_retry">重试</string>
+    <string name="add_action_change_keyword">换个关键词</string>
+    <string name="add_action_manual">手动填写</string>
+
+    <!-- 加载 / 失败 -->
+    <string name="add_searching">正在打开%1$s…</string>
+    <string name="add_parsing">正在解析%1$s详情…</string>
+
+    <!-- 候选 -->
+    <string name="add_results_title">「%1$s」找到 %2$d 条</string>
+    <string name="add_candidate_pick">选</string>
+    <string name="add_candidate_select_description">选择《%1$s》</string>
+    <string name="add_candidate_meta">%1$s · %2$s</string>
+    <string name="add_candidate_unknown_author">佚名</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「按来源浏览」二级页（FR-BROWSE-06）文案。视觉复用书架令牌，不新增样式。 -->
+<resources>
+    <string name="source_list_hint">所有来源（含 0 本）；「仅手动」表示没有抓取器，只能手动录入</string>
+    <string name="source_row_count">%1$d 本</string>
+    <string name="source_row_manual_only">仅手动</string>
+    <string name="source_row_open">查看「%1$s」的书</string>
+    <string name="source_books_count">%1$d 本</string>
+    <string name="source_empty_title">还没有这个来源的书</string>
+    <string name="source_empty_hint">去添加页录入第一本，或返回换一个来源看看。</string>
+    <string name="source_empty_action">去添加</string>
+    <string name="source_add_placeholder">添加页（M4）尚未接入，暂时请用书架右下角「+」</string>
+    <string name="source_no_results_title">没有符合筛选的书</string>
+    <string name="source_no_results_action">清除状态与标签筛选</string>
+</resources>

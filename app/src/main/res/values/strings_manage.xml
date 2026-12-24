@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  来源管理 / 标签管理（docs/01 FR-SRC-01~03、FR-TAG-01~05；docs/03 §11/§13）。
+-->
+<resources>
+    <string name="manage_back">返回</string>
+    <string name="manage_sources_title">来源管理</string>
+    <string name="manage_tags_title">标签管理</string>
+    <string name="manage_add">新增</string>
+    <string name="manage_entry">管理</string>
+    <string name="manage_entry_sources">来源管理</string>
+    <string name="manage_entry_tags">标签管理</string>
+    <string name="manage_sources_hint">调整顺序后，书架的来源导航将同步更新。</string>
+    <string name="manage_tags_hint">点击标签改名，使用右侧菜单合并或移除。</string>
+
+    <string name="manage_source_meta">%1$d 本 · %2$s</string>
+    <string name="manage_source_books">%1$d 本</string>
+    <string name="manage_source_builtin">预置</string>
+    <string name="manage_source_custom">自定义</string>
+    <string name="manage_source_delete">删除来源 %1$s</string>
+
+    <string name="manage_add_source_title">新增来源</string>
+    <string name="manage_rename_source_title">改名</string>
+    <string name="manage_source_name">来源名称</string>
+    <string name="manage_source_site_key">抓取器</string>
+    <string name="manage_site_key_none">无（仅手动）</string>
+    <string name="manage_site_key_qidian">起点（qidian）</string>
+    <string name="manage_site_key_fanqie">番茄（fanqie）</string>
+    <string name="manage_site_key_ciweimao">刺猬猫（ciweimao）</string>
+    <string name="manage_cancel">取消</string>
+    <string name="manage_save">保存</string>
+    <string name="manage_delete">删除</string>
+
+    <string name="manage_source_delete_title">删除来源《%1$s》？</string>
+    <string name="manage_source_delete_empty">该来源下没有书，删除后不可恢复。</string>
+    <string name="manage_source_migrate_title">迁移 %1$d 本书</string>
+    <string name="manage_source_migrate_message">《%1$s》下还有书，请选择迁移目标后再删除。</string>
+    <string name="manage_source_migrate_target">迁移到</string>
+    <string name="manage_source_no_target">没有可迁移的来源</string>
+    <string name="manage_source_name_required">来源名称不能为空</string>
+
+    <string name="manage_tag_meta">%1$d 本</string>
+    <string name="manage_tag_actions">标签操作 %1$s</string>
+    <string name="manage_tag_rename_title">重命名标签</string>
+    <string name="manage_tag_name">标签名称</string>
+    <string name="manage_tag_merge_title">合并标签</string>
+    <string name="manage_tag_merge_message">把《%1$s》合并到：</string>
+    <string name="manage_tag_merge_note">合并后《%1$s》消失，书保留；重复关联自动去重。</string>
+    <string name="manage_tag_merge_action">合并</string>
+    <string name="manage_tag_delete_title">删除标签《%1$s》？</string>
+    <string name="manage_tag_delete_message">将解除 %1$d 本书的关联，书本身不受影响。</string>
+
+    <string name="manage_empty_sources">还没有来源</string>
+    <string name="manage_empty_tags">还没有标签</string>
+
+    <string name="manage_error_duplicate_source">已有同名来源</string>
+    <string name="manage_error_duplicate_tag">已有同名标签</string>
+    <string name="manage_error_builtin_source">预置来源不能删除</string>
+    <string name="manage_error_source_not_found">来源不存在</string>
+    <string name="manage_error_source_in_use">该来源下还有书，请选择迁移目标</string>
+    <string name="manage_error_tag_invalid">标签名不合法</string>
+    <string name="manage_error_empty_name">名称不能为空</string>
+    <string name="manage_error_unknown_site_key">未知抓取器</string>
+    <string name="manage_error_generic">操作失败，请重试</string>
+    <string name="manage_site_key_sfacg">菠萝包轻小说（sfacg）</string>
+    <string name="manage_site_key_faloo">飞卢（faloo）</string>
+</resources>

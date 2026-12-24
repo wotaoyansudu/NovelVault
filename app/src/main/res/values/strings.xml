@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">书迹</string>
+
+    <!-- 底部 tab：用户最新决策只保留书架/设置，来源降级为筛选 + 二级页 -->
+    <string name="tab_shelf">书架</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- 书架（docs/03 §3 空态） -->
+    <string name="shelf_title">书迹</string>
+    <string name="shelf_empty_title">还没有记录任何小说</string>
+    <string name="shelf_empty_subtitle">点右下角「+」搜索一本书开始</string>
+    <string name="shelf_empty_action">手动添加一本</string>
+    <string name="shelf_add_content_description">添加小说</string>
+    <string name="shelf_illustration_content_description">空书架插图</string>
+
+    <!-- 来源二级页（入口在书架，数据在 M6 接入） -->
+    <string name="source_browse_title">按来源浏览</string>
+    <string name="source_browse_back">返回</string>
+
+    <!-- 设置占位页（M6 实现） -->
+    <string name="settings_title">设置</string>
+    <string name="settings_placeholder">设置项将在 M6 实现：主题、字号、动态取色、数据导入导出与关于。</string>
+    <string name="placeholder_badge">M0 占位页</string>
+
+    <!-- 设置页（M6.3） -->
+    <string name="settings_group_appearance">外观</string>
+    <string name="settings_group_content">藏书管理</string>
+    <string name="settings_group_data">数据与备份</string>
+    <string name="settings_group_about">关于</string>
+
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_font_scale">字号</string>
+    <string name="settings_font_small">小</string>
+    <string name="settings_font_standard">标准</string>
+    <string name="settings_font_large">大</string>
+
+    <string name="settings_sources">来源管理</string>
+    <string name="settings_tags">标签管理</string>
+    <string name="settings_sources_subtitle">%1$d 个来源</string>
+    <string name="settings_tags_subtitle">%1$d 个标签</string>
+
+    <string name="settings_export_json">导出 JSON</string>
+    <string name="settings_export_json_hint">完整记录</string>
+    <string name="settings_export_csv">导出 CSV</string>
+    <string name="settings_export_csv_hint">表格查看</string>
+    <string name="settings_import">导入数据</string>
+    <string name="settings_import_hint">先预览</string>
+    <string name="settings_check_data">检查数据</string>
+    <string name="settings_check_data_hint">完整性检查</string>
+
+    <!-- 数据自检（docs/04 §11） -->
+    <string name="data_check_title">数据检查</string>
+    <string name="data_check_refresh">重新检查</string>
+    <string name="data_check_healthy">数据正常</string>
+    <string name="data_check_issues">发现 %1$d 类问题</string>
+    <string name="data_check_total">共 %1$d 本书 · 检查于 %2$s</string>
+    <string name="data_check_orphan_links">孤儿标签关联</string>
+    <string name="data_check_duplicates">重复书</string>
+    <string name="data_check_orphan_covers">孤儿封面</string>
+    <string name="data_check_missing_covers">缺失封面</string>
+    <string name="data_check_invalid_ratings">非法评分</string>
+    <string name="data_check_empty_titles">空书名</string>
+    <string name="data_check_duplicate_groups">%1$d 组 / %2$d 本</string>
+    <string name="data_check_duplicate_item">#%1$d · %2$s</string>
+    <string name="data_check_clean_links">清理孤儿关联</string>
+    <string name="data_check_clean_covers">清理孤儿封面</string>
+    <string name="data_check_cleaned_links">已清理 %1$d 条孤儿关联</string>
+    <string name="data_check_cleaned_covers">已清理 %1$d 个孤儿封面</string>
+    <string name="data_check_failed">检查失败：%1$s</string>
+    <string name="data_check_clean_failed">清理失败：%1$s</string>
+    <string name="data_check_note_duplicates">重复书只列出，不会自动合并</string>
+    <string name="data_check_note_missing">缺失封面可回退外链，不计入不健康</string>
+    <string name="data_check_empty">暂无问题</string>
+
+    <string name="settings_version">关于书迹</string>
+    <string name="settings_version_dialog">书迹 NovelVault\n当前版本：%1$s\n\n个人学习与非商业自用工具。</string>
+    <string name="settings_licenses">开源许可</string>
+    <string name="settings_licenses_body">本应用使用以下开源组件：\n\n· Coil 3（Apache License 2.0）— 图片加载\n· OkHttp 4（Apache License 2.0）— HTTP 客户端\n· Jsoup 1.18（MIT License）— HTML 解析\n· Room 2.7（Apache License 2.0）— 本地数据库\n· Jetpack Compose（Apache License 2.0）— UI 工具包\n\n完整许可文本可在各项目仓库查看。</string>
+    <string name="settings_disclaimer">数据来源与免责声明</string>
+    <string name="settings_disclaimer_body">本产品为个人学习与非商业自用工具。\n\n抓取仅针对公开可访问的书籍元数据，遵守各站点 robots.txt 与用户协议；若站点明确禁止，则不启用对应抓取器，仅保留手动录入。\n\n只取公开元数据用于个人归档，不存储、不传播正文；书籍、封面与简介的版权归原站与作者所有。\n\n数据默认只保存在本机，导出文件由你自行保管。</string>
+
+    <string name="settings_export_done">已导出 %1$d 本到 %2$s</string>
+    <string name="settings_export_failed">导出失败：%1$s</string>
+    <string name="settings_import_failed">导入失败：%1$s</string>
+    <string name="settings_import_preview">导入预览</string>
+    <string name="settings_import_file">文件：%1$s</string>
+    <string name="settings_import_total">共 %1$d 本</string>
+    <string name="settings_import_counts">新增 %1$d · 冲突 %2$d · 非法 %3$d</string>
+    <string name="settings_import_strategy">冲突处理</string>
+    <string name="settings_import_start">开始导入</string>
+    <string name="settings_import_done">导入完成：新增 %1$d · 覆盖 %2$d · 跳过 %3$d</string>
+    <string name="settings_import_issue">第 %1$d 本：%2$s</string>
+    <string name="settings_strategy_skip">跳过重复（推荐）</string>
+    <string name="settings_strategy_overwrite">覆盖同书</string>
+    <string name="settings_strategy_create_new">全部新建</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_close">关闭</string>
+
+    <!-- GitHub 备份（M6.6 / docs/03 §11、docs/01 FR-DATA-06~09） -->
+    <string name="settings_group_github">私密仓库</string>
+    <string name="settings_github_subtitle">仅手动备份。换机时请先恢复，避免覆盖原有备份。</string>
+    <string name="settings_github_status_unconfigured">未配置：保存 Token 后即可测试连接、上传或恢复</string>
+    <string name="settings_github_status_ready">已配置 · %1$s</string>
+    <string name="settings_github_last_sync_none">尚未同步</string>
+    <string name="settings_github_last_sync">上次同步：%1$s · %2$s · %3$s</string>
+    <string name="settings_github_last_success">成功</string>
+    <string name="settings_github_last_failure">失败</string>
+    <string name="settings_github_repo">仓库</string>
+    <string name="settings_github_repo_hint">owner/repo，例如 example-user/novelvault-data</string>
+    <string name="settings_github_repo_empty">请输入 owner/repo</string>
+    <string name="settings_github_repo_invalid">格式应为 owner/repo：owner 以字母或数字开头、可含连字符；repo 可含字母、数字、点、下划线、连字符</string>
+    <string name="settings_github_repo_save">保存</string>
+    <string name="settings_github_repo_reset">恢复默认</string>
+    <string name="settings_github_repo_saved">仓库已保存：%1$s</string>
+    <string name="settings_github_repo_reset_done">已恢复默认仓库：%1$s</string>
+    <string name="settings_github_repo_untested">当前仓库尚未测试连接（不影响上传/恢复）</string>
+    <string name="settings_github_branch">分支</string>
+    <string name="settings_github_path">路径</string>
+    <string name="settings_github_copy_done">已复制：%1$s</string>
+    <string name="settings_github_token">Token</string>
+    <string name="settings_github_token_saved">已保存 %1$s</string>
+    <string name="settings_github_token_change">更换</string>
+    <string name="settings_github_token_clear">清除</string>
+    <string name="settings_github_token_save">保存</string>
+    <string name="settings_github_token_hint">fine-grained PAT（contents 读写）</string>
+    <string name="settings_github_token_security_hint">只存本机：Android Keystore 加密，不写日志，不回显明文</string>
+    <string name="settings_github_token_required">先保存 Token，三个动作才能用</string>
+    <string name="settings_github_token_empty">请输入 Token</string>
+    <string name="settings_github_token_too_short">Token 太短（至少 %1$d 位），请检查是否复制完整</string>
+    <string name="settings_github_token_saved_toast">Token 已保存（%1$s）</string>
+    <string name="settings_github_token_cleared">已清除 Token 与上次同步记录</string>
+    <string name="settings_github_clear_title">清除 GitHub Token？</string>
+    <string name="settings_github_clear_message">清除后密文与 Keystore 密钥一并删除，上传/恢复立即不可用，「上次同步」记录也会清空。此操作不可撤销。</string>
+    <string name="settings_github_clear_confirm">清除</string>
+    <string name="settings_github_test">测试连接</string>
+    <string name="settings_github_upload">立即上传</string>
+    <string name="settings_github_restore">从仓库恢复</string>
+    <string name="settings_github_busy">正在与 GitHub 通信…</string>
+    <string name="settings_github_connected">连接成功：%1$s（%2$s）· 默认分支 %3$s</string>
+    <string name="settings_github_private">私有</string>
+    <string name="settings_github_public">公开</string>
+    <string name="settings_github_upload_confirm_title">立即上传到 GitHub？</string>
+    <string name="settings_github_upload_confirm_message">将覆盖仓库中的上一版备份（旧版仍可在 git 历史中找回）。\n内容只含书籍档案，不含封面图片。\n\n仓库：%1$s\n路径：%2$s</string>
+    <string name="settings_github_upload_start">上传</string>
+    <string name="settings_github_upload_done">已上传 %1$s（%2$d 本）· 提交 %3$s</string>
+    <string name="settings_github_upload_done_nosha">已上传 %1$s（%2$d 本）</string>
+    <string name="settings_github_open">在 GitHub 打开</string>
+    <string name="settings_github_open_failed">没有可打开 GitHub 的浏览器</string>
+    <string name="settings_github_not_uploaded">该仓库还没有备份，请先点「立即上传」</string>
+    <string name="settings_github_error_not_configured">未配置</string>
+    <string name="settings_github_error_unauthorized">Token 无效（401）</string>
+    <string name="settings_github_error_forbidden">无权限（403）</string>
+    <string name="settings_github_error_not_found">仓库不存在（404）</string>
+    <string name="settings_github_error_not_uploaded">尚未上传</string>
+    <string name="settings_github_error_conflict">远端冲突（409）</string>
+    <string name="settings_github_error_rate_limited">被限流（429）</string>
+    <string name="settings_github_error_network">网络错误</string>
+    <string name="settings_github_error_parse">响应解析失败</string>
+    <string name="settings_github_error_http">GitHub 返回异常</string>
+    <string name="settings_github_error_unknown">未知错误</string>
+
+    <string name="tab_categories">分类</string>
+    <string name="tab_statistics">统计</string>
+    <string name="recent_sort">最近阅读 ↓</string>
+</resources>

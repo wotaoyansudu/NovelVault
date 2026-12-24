@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式下避免冷启动白屏闪一下（docs/03 §1.1 surface 深色参考值）。 -->
+    <color name="novelvault_window_background">#111412</color>
+</resources>

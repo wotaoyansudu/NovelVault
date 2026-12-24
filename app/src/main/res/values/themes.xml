@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Compose 负责全部界面配色，这里只兜住窗口背景与系统栏：
+      edge-to-edge 在 MainActivity 里用 enableEdgeToEdge() 打开，系统栏图标亮暗由它自动处理。
+    -->
+    <style name="Theme.NovelVault" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/novelvault_window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!--
+      抓取 WebView 宿主（.fetch.webview.FetchActivity）专用：完全透明、无标题、无动画。
+      与 docs/02 §3.2 一致：不要悬浮窗权限，也不让用户看到任何界面。
+    -->
+    <style name="Theme.NovelVault.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/Animation.NovelVault.None</item>
+    </style>
+
+    <style name="Animation.NovelVault.None" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
+</resources>
