@@ -27,7 +27,9 @@
 
 ## 安装与更新
 
-2.0.8 安装包已下架。当前保留公开源码，暂无公开安装包。后续版本请查看 [Releases](https://github.com/wotaoyansudu/NovelVault/releases)。
+**[下载书迹 2.0.9 正式版 APK](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.9/NovelVault-2.0.9-release.apk)** · [SHA-256 校验文件](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.9/NovelVault-2.0.9-release.apk.sha256) · [发布说明](https://github.com/wotaoyansudu/NovelVault/releases/tag/v2.0.9)
+
+升级前建议导出 JSON 备份，再下载 APK 覆盖安装，无需卸载旧版。
 
 自 2.0.9 起，**设置 → 检查更新** 和 **设置 → GitHub 备份** 的仓库地址默认均为空。检查更新前请填写可信的公开发布仓库，点击检查后会保存该地址。发现新版后，按提示下载并确认安装。应用会核对包名、签名和版本号。首次安装可能需要在 Android 设置中允许书迹安装应用。
 
