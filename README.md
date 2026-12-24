@@ -27,7 +27,9 @@
 
 ## 安装与更新
 
-请在 [Releases](https://github.com/wotaoyansudu/NovelVault/releases) 查看已发布的正式版。选择名称以 `-release.apk` 结尾的安装包。若页面还没有安装包，说明正式版尚未上传。
+**[下载书迹 2.0.8 正式版 APK](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.8/NovelVault-2.0.8-release.apk)** · [校验文件](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.8/NovelVault-2.0.8-release.apk.sha256) · [所有版本](https://github.com/wotaoyansudu/NovelVault/releases)
+
+从 2.0.7 或更早版本升级时，建议先导出 JSON 备份，然后下载 APK 直接覆盖安装。请保留原应用和数据。自 2.0.8 起，可在应用内检查后续版本。
 
 **设置 → 检查更新** 默认使用 `wotaoyansudu/NovelVault`。检查时会保存该地址。发现新版后，按提示下载并确认安装。应用会核对包名、签名和版本号。首次安装可能需要在 Android 设置中允许书迹安装应用。
 
