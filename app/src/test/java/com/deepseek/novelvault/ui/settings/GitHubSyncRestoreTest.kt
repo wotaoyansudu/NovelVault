@@ -102,7 +102,7 @@ class GitHubSyncRestoreTest {
         val api = OkHttpGitHubApi(transport, { tokens.readToken() })
         val repo = GitHubSyncRepository(
             api = api,
-            settings = PreferencesSyncSettings(store),
+            settings = PreferencesSyncSettings(store).apply { updateRepoTarget("example-user/novelvault-data") },
             tokenStore = tokens,
             stateStore = PreferencesSyncStateStore(store),
             clock = Clock { 1_767_000_000_000L },

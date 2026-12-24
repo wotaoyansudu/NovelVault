@@ -103,7 +103,7 @@ fun GitHubSyncSection(
     val tokenIssue = validateTokenDraft(tokenDraft)
     val actions = githubSyncActions(
         hasToken = state.hasToken,
-        config = state.config,
+        config = if (repoDraft.trim() == state.config.repoFullName) state.config else SyncConfig(),
         busy = state.busy,
         tokenIssue = if (showTokenEditor) tokenIssue else TokenIssue.NONE,
     )
@@ -115,7 +115,7 @@ fun GitHubSyncSection(
     val canSaveRepo = state.busy == null && repoDraft.trim() != state.config.repoFullName
     val canResetRepo = state.busy == null &&
         state.config.repoFullName != SyncConfig.DEFAULT_REPO_FULL_NAME
-    val showUntestedHint = state.hasToken &&
+    val showUntestedHint = state.hasToken && state.config.isConfigured &&
         state.config.repoFullName != state.testedRepoFullName
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -611,7 +611,7 @@ private fun SyncFeedback(
             modifier,
         )
         is GitHubSyncFeedback.RepoReset -> FeedbackText(
-            stringResource(R.string.settings_github_repo_reset_done, feedback.repoFullName),
+            stringResource(R.string.settings_github_repo_reset_done),
             infoColor,
             modifier,
         )

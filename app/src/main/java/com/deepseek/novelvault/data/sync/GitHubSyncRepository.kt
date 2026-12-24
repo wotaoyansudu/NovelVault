@@ -67,7 +67,7 @@ class GitHubSyncRepository @Inject constructor(
     fun updateRepoTarget(rawRepoFullName: String): RepoValidation =
         settings.updateRepoTarget(rawRepoFullName)
 
-    /** 恢复默认仓库（example-user/novelvault-data），分支/路径也回到默认。 */
+    /** 清除仓库地址，重置分支与路径。 */
     fun resetRepoTarget() {
         settings.reset()
     }
@@ -84,8 +84,7 @@ class GitHubSyncRepository @Inject constructor(
     suspend fun upload(json: String): SyncResult<SyncUploadResult> {
         val sizeBytes = json.toByteArray(Charsets.UTF_8).size
         return translate(recordState = true, sizeBytes = sizeBytes) {
-            requireToken()
-            val config = config
+            val config = requireConfiguredTarget()
             val base64 = GitHubBase64.encode(json)
             val message = commitMessage(sizeBytes)
 
@@ -122,8 +121,7 @@ class GitHubSyncRepository @Inject constructor(
      * 文案即「尚未上传」——调用方据此提示「先上传一次」，不需要区分异常类型。
      */
     suspend fun download(): SyncResult<String> = translate(recordState = true, sizeBytes = 0) {
-        requireToken()
-        val config = config
+        val config = requireConfiguredTarget()
         val file = api.getFile(config.owner, config.repo, config.path, config.branch)
             ?: throw SyncNotUploadedException()
         val text = GitHubBase64.decode(file.base64Content)
@@ -149,8 +147,7 @@ class GitHubSyncRepository @Inject constructor(
      */
     suspend fun testConnection(): SyncResult<SyncConnection> =
         translate(recordState = false, sizeBytes = 0) {
-            requireToken()
-            val config = config
+            val config = requireConfiguredTarget()
             val repo = api.getRepo(config.owner, config.repo)
             SyncConnection(
                 repoFullName = repo.fullName,
@@ -176,10 +173,13 @@ class GitHubSyncRepository @Inject constructor(
         sha = sha,
     )
 
-    private fun requireToken() {
+    private fun requireConfiguredTarget(): SyncConfig {
+        val target = config
+        if (!target.isConfigured) throw SyncNotConfiguredException("请先保存自己的 GitHub 备份仓库")
         if (!tokenStore.hasToken()) {
             throw SyncNotConfiguredException("请先在设置里填写 GitHub Token")
         }
+        return target
     }
 
     private fun commitMessage(sizeBytes: Int): String =

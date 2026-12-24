@@ -19,6 +19,10 @@ import okhttp3.Response
 internal data class ReleaseApk(val tag: String, val url: String, val size: Long, val digest: String?)
 
 internal object GitHubUpdate {
+    // 2.0.8 在点击检查时也会保存预填值，升级后不再沿用这个隐式选择。
+    fun savedRepository(selected: String?, legacy: String?): String =
+        selected ?: legacy?.takeUnless { it.equals("wotaoyansudu/NovelVault", ignoreCase = true) }.orEmpty()
+
     private val client by lazy {
         OkHttpClient.Builder().callTimeout(3, TimeUnit.MINUTES).retryOnConnectionFailure(false).build()
     }

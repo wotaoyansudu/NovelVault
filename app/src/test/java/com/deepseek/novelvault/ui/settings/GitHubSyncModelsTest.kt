@@ -29,7 +29,7 @@ class GitHubSyncModelsTest {
     fun `没有 token 时永远是未配置`() {
         assertEquals(
             GitHubSyncStatus.NOT_CONFIGURED,
-            githubSyncStatus(SyncConfig(), hasToken = false),
+            githubSyncStatus(SyncConfig(owner = "example-user", repo = "novelvault-data"), hasToken = false),
         )
     }
 
@@ -37,7 +37,7 @@ class GitHubSyncModelsTest {
     fun `有 token 且配置齐全时是已配置`() {
         assertEquals(
             GitHubSyncStatus.READY,
-            githubSyncStatus(SyncConfig(), hasToken = true),
+            githubSyncStatus(SyncConfig(owner = "example-user", repo = "novelvault-data"), hasToken = true),
         )
     }
 
@@ -109,7 +109,7 @@ class GitHubSyncModelsTest {
     fun `未保存 token 时三个动作都禁用而保存可用`() {
         val actions = githubSyncActions(
             hasToken = false,
-            config = SyncConfig(),
+            config = SyncConfig(owner = "example-user", repo = "novelvault-data"),
             busy = null,
             tokenIssue = TokenIssue.NONE,
         )
@@ -124,7 +124,7 @@ class GitHubSyncModelsTest {
     fun `草稿为空时保存不可用`() {
         val actions = githubSyncActions(
             hasToken = false,
-            config = SyncConfig(),
+            config = SyncConfig(owner = "example-user", repo = "novelvault-data"),
             busy = null,
             tokenIssue = TokenIssue.EMPTY,
         )
@@ -135,7 +135,7 @@ class GitHubSyncModelsTest {
     fun `已配置空闲时三个动作与清除都可用`() {
         val actions = githubSyncActions(
             hasToken = true,
-            config = SyncConfig(),
+            config = SyncConfig(owner = "example-user", repo = "novelvault-data"),
             busy = null,
             tokenIssue = TokenIssue.NONE,
         )
@@ -150,7 +150,7 @@ class GitHubSyncModelsTest {
         for (busy in GitHubSyncAction.entries) {
             val actions = githubSyncActions(
                 hasToken = true,
-                config = SyncConfig(),
+                config = SyncConfig(owner = "example-user", repo = "novelvault-data"),
                 busy = busy,
                 tokenIssue = TokenIssue.NONE,
             )
@@ -202,7 +202,7 @@ class GitHubSyncModelsTest {
     fun `gitHub 文件页 URL 使用固定四段`() {
         assertEquals(
             "https://github.com/example-user/novelvault-data/blob/main/novelvault/bookshelf.json",
-            githubFileUrl(SyncConfig()),
+            githubFileUrl(SyncConfig(owner = "example-user", repo = "novelvault-data")),
         )
     }
 

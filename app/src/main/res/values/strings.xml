@@ -103,20 +103,20 @@
     <!-- GitHub 备份（M6.6 / docs/03 §11、docs/01 FR-DATA-06~09） -->
     <string name="settings_group_github">私密仓库</string>
     <string name="settings_github_subtitle">仅手动备份。换机时请先恢复，避免覆盖原有备份。</string>
-    <string name="settings_github_status_unconfigured">未配置：保存 Token 后即可测试连接、上传或恢复</string>
+    <string name="settings_github_status_unconfigured">请先保存自己的私有仓库地址和 Token</string>
     <string name="settings_github_status_ready">已配置 · %1$s</string>
     <string name="settings_github_last_sync_none">尚未同步</string>
     <string name="settings_github_last_sync">上次同步：%1$s · %2$s · %3$s</string>
     <string name="settings_github_last_success">成功</string>
     <string name="settings_github_last_failure">失败</string>
     <string name="settings_github_repo">仓库</string>
-    <string name="settings_github_repo_hint">owner/repo，例如 example-user/novelvault-data</string>
+    <string name="settings_github_repo_hint">用户名/仓库名</string>
     <string name="settings_github_repo_empty">请输入 owner/repo</string>
     <string name="settings_github_repo_invalid">格式应为 owner/repo：owner 以字母或数字开头、可含连字符；repo 可含字母、数字、点、下划线、连字符</string>
     <string name="settings_github_repo_save">保存</string>
-    <string name="settings_github_repo_reset">恢复默认</string>
+    <string name="settings_github_repo_reset">清除仓库地址</string>
     <string name="settings_github_repo_saved">仓库已保存：%1$s</string>
-    <string name="settings_github_repo_reset_done">已恢复默认仓库：%1$s</string>
+    <string name="settings_github_repo_reset_done">已清除备份仓库地址</string>
     <string name="settings_github_repo_untested">当前仓库尚未测试连接（不影响上传/恢复）</string>
     <string name="settings_github_branch">分支</string>
     <string name="settings_github_path">路径</string>
@@ -128,7 +128,7 @@
     <string name="settings_github_token_save">保存</string>
     <string name="settings_github_token_hint">fine-grained PAT（contents 读写）</string>
     <string name="settings_github_token_security_hint">只存本机：Android Keystore 加密，不写日志，不回显明文</string>
-    <string name="settings_github_token_required">先保存 Token，三个动作才能用</string>
+    <string name="settings_github_token_required">保存仓库和 Token 后即可测试、上传或恢复</string>
     <string name="settings_github_token_empty">请输入 Token</string>
     <string name="settings_github_token_too_short">Token 太短（至少 %1$d 位），请检查是否复制完整</string>
     <string name="settings_github_token_saved_toast">Token 已保存（%1$s）</string>

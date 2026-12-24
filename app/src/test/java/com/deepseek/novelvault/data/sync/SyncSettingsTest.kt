@@ -5,21 +5,21 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** 同步配置：默认值就是已建好的私有仓库与固定路径，改完持久化。 */
+/** 同步配置：仓库默认留空，配置后持久化。 */
 class SyncSettingsTest {
 
     private val storage = InMemorySyncStore()
 
     @Test
-    fun defaultsPointAtPrivateRepoAndFixedPath() {
+    fun defaultsHaveNoRepositoryAndFixedPath() {
         val config = PreferencesSyncSettings(storage).config.value
 
-        assertEquals("example-user", config.owner)
-        assertEquals("novelvault-data", config.repo)
+        assertEquals("", config.owner)
+        assertEquals("", config.repo)
         assertEquals("main", config.branch)
         assertEquals("novelvault/bookshelf.json", config.path)
-        assertEquals("example-user/novelvault-data", config.repoFullName)
-        assertTrue(config.isConfigured)
+        assertEquals("", config.repoFullName)
+        assertFalse(config.isConfigured)
     }
 
     @Test

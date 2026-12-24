@@ -40,7 +40,19 @@ class GitHubSyncRepositoryTest {
 
     @Before
     fun setUp() {
+        settings.updateRepoTarget("example-user/novelvault-data")
         tokenStore.saveToken("ghp_test_token")
+    }
+
+    @Test
+    fun noRepositoryBlocksAllRemoteCallsEvenWithToken() = runBlocking {
+        settings.reset()
+        for (result in listOf(repository.testConnection(), repository.upload(json), repository.download())) {
+            assertEquals(SyncErrorKind.NOT_CONFIGURED, result.errorOrNull()?.kind)
+        }
+        assertTrue(api.getRepoCalls.isEmpty())
+        assertTrue(api.getFileCalls.isEmpty())
+        assertTrue(api.putFileCalls.isEmpty())
     }
 
     // ---------- 上传 ----------

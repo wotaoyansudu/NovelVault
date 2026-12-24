@@ -17,7 +17,19 @@ import kotlinx.coroutines.launch
 internal fun UpdateDialog(close: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("release_source", 0) }
-    var input by remember { mutableStateOf(prefs.getString("repo", null) ?: "wotaoyansudu/NovelVault") }
+    var saved by remember {
+        mutableStateOf(GitHubUpdate.savedRepository(
+            prefs.getString("selected_repo", null), prefs.getString("repo", null)
+        ))
+    }
+    var input by remember { mutableStateOf(saved) }
+    fun saveRepo(value: String) {
+        prefs.edit {
+            remove("repo")
+            if (value.isBlank()) remove("selected_repo") else putString("selected_repo", value)
+        }
+        saved = value
+    }
     var apk by remember { mutableStateOf<ReleaseApk?>(null) }
     var busy by remember { mutableStateOf(false) }
     var ready by remember { mutableStateOf(false) }
@@ -39,6 +51,15 @@ internal fun UpdateDialog(close: () -> Unit) {
                     label = { Text("用户名/仓库名 或 GitHub 地址") },
                     isError = input.isNotBlank() && repo == null,
                 )
+                if (saved.isNotEmpty()) {
+                    TextButton(enabled = !busy, onClick = {
+                        saveRepo("")
+                        input = ""
+                        apk = null
+                        ready = false
+                        message = "已清除更新仓库地址"
+                    }) { Text("清除仓库地址") }
+                }
                 if (message.isNotEmpty()) Text(message)
             }
         },
@@ -52,7 +73,7 @@ internal fun UpdateDialog(close: () -> Unit) {
                     try {
                         when {
                             release == null -> {
-                                prefs.edit { putString("repo", repo) }
+                                saveRepo(repo)
                                 message = "正在检查正式版…"
                                 apk = GitHubUpdate.latest(repo)
                                 message = apk?.let { "发现新版本 " + it.tag + "（" + (it.size / 1048576.0).toInt() + " MB）" }

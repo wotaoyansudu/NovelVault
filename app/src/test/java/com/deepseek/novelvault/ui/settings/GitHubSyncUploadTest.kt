@@ -65,7 +65,7 @@ class GitHubSyncUploadTest {
         val api = OkHttpGitHubApi(transport = transport, tokenProvider = { tokens.readToken() })
         val repo = GitHubSyncRepository(
             api = api,
-            settings = PreferencesSyncSettings(store),
+            settings = PreferencesSyncSettings(store).apply { updateRepoTarget("example-user/novelvault-data") },
             tokenStore = tokens,
             stateStore = PreferencesSyncStateStore(store),
             clock = Clock { now },

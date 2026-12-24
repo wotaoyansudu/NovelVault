@@ -4,11 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/**
- * 同步目标配置（用户决策 2026-11-25：仓库 example-user/novelvault-data、固定路径覆盖）。
- *
- * 默认值就是已建好的私密仓库与固定路径，设置页打开时天然填好，用户一般不用改。
- */
+/** 仓库由用户填写。只有分支和备份路径有默认值。 */
 data class SyncConfig(
     val owner: String = DEFAULT_OWNER,
     val repo: String = DEFAULT_REPO,
@@ -16,19 +12,19 @@ data class SyncConfig(
     /** 固定覆盖路径，不允许以 "/" 开头（GitHub 的路径不加前导斜杠）。 */
     val path: String = DEFAULT_PATH,
 ) {
-    val repoFullName: String get() = owner + "/" + repo
+    val repoFullName: String get() = if (owner.isBlank() || repo.isBlank()) "" else "$owner/$repo"
 
     val isConfigured: Boolean
         get() = GitHubRepoTarget.isValid(owner, repo) &&
             branch.isNotBlank() && path.isNotBlank()
 
     companion object {
-        const val DEFAULT_OWNER: String = "example-user"
-        const val DEFAULT_REPO: String = "novelvault-data"
+        const val DEFAULT_OWNER: String = ""
+        const val DEFAULT_REPO: String = ""
         const val DEFAULT_BRANCH: String = "main"
         const val DEFAULT_PATH: String = "novelvault/bookshelf.json"
 
-        val DEFAULT_REPO_FULL_NAME: String = DEFAULT_OWNER + "/" + DEFAULT_REPO
+        const val DEFAULT_REPO_FULL_NAME = ""
     }
 }
 

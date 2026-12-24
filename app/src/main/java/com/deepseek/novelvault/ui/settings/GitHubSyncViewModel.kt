@@ -44,7 +44,7 @@ sealed interface GitHubSyncFeedback {
 
     /** 「仓库」输入保存成功（owner/repo 已落库）。 */
     data class RepoSaved(val repoFullName: String) : GitHubSyncFeedback
-    data class RepoReset(val repoFullName: String) : GitHubSyncFeedback
+    data object RepoReset : GitHubSyncFeedback
     data class RepoRejected(val issue: RepoIssue) : GitHubSyncFeedback
     data class Connected(val connection: SyncConnection) : GitHubSyncFeedback
     data class Uploaded(val info: GitHubUploadInfo) : GitHubSyncFeedback
@@ -147,13 +147,13 @@ class GitHubSyncViewModel @Inject constructor(
         return validation
     }
 
-    /** 恢复默认仓库并立即反映到状态行。 */
+    /** 清除备份仓库地址。 */
     fun resetRepo() {
         if (_state.value.busy != null) return
         repository.resetRepoTarget()
         refresh()
         _state.update {
-            it.copy(feedback = GitHubSyncFeedback.RepoReset(repository.config.repoFullName))
+            it.copy(feedback = GitHubSyncFeedback.RepoReset)
         }
     }
 

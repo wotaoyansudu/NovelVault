@@ -4,6 +4,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GitHubUpdateTest {
+    @Test fun repositoryRequiresExplicitSelection() {
+        val oldDefault = "wotaoyansudu/NovelVault"
+        assertEquals("", GitHubUpdate.savedRepository(null, null))
+        assertEquals("", GitHubUpdate.savedRepository(null, oldDefault))
+        assertEquals("reader/books", GitHubUpdate.savedRepository(null, "reader/books"))
+        assertEquals(oldDefault, GitHubUpdate.savedRepository(oldDefault, null))
+        assertNull(GitHubUpdate.repository(""))
+    }
+
     private val json = """{"tag_name":"v2.0.10","assets":[{"name":"debug.apk"},
         {"name":"app.apk","size":203,"browser_download_url":"https://github.com/user/repo/releases/download/v2.0.10/app.apk"}]}"""
 
