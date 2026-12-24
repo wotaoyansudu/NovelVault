@@ -111,29 +111,13 @@ fun ShelfScreen(
         }
     }
 
-    var confirmLeave by remember { mutableStateOf(false) }
+    val activity = androidx.activity.compose.LocalActivity.current
     BackHandler {
         when {
             state.selectionMode -> viewModel.clearSelection()
             state.searchInput.isNotEmpty() -> viewModel.clearSearch()
-            else -> confirmLeave = true
+            else -> activity?.moveTaskToBack(true)
         }
-    }
-    if (confirmLeave) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmLeave = false },
-            containerColor = LocalNovelColors.current.surface,
-            title = { Text("将书迹切到后台？") },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    confirmLeave = false
-                    (context as? android.app.Activity)?.moveTaskToBack(true)
-                }) { Text("切到后台") }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { confirmLeave = false }) { Text("留在书架") }
-            },
-        )
     }
 
     var grid by remember { mutableStateOf(viewModel.preferences.getBoolean("grid", false)) }
