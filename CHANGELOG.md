@@ -1,6 +1,10 @@
 # 书迹更新记录
 
-## 2.0.11 · 待发布
+## [2.0.11](https://github.com/wotaoyansudu/NovelVault/releases/tag/v2.0.11) · 2026-12-25
+
+版本代码 15，安装包为 `NovelVault-2.0.11-release.apk`，共 52,262,085 字节。
+
+SHA-256 为 `f8cc101852d984378957595d3567f6822b40323c9c2704caec9cff466d7bce43`。
 
 - 恢复 2.0.9 的 GitHub 手动备份、恢复和配置教程。仓库默认留空，上传前请自行确认目标仓库为私有。
 - 保留独立的「本地导入与导出」入口，无需 GitHub 即可导出 JSON 或 CSV，通过 JSON 预览和恢复书架。
