@@ -16,6 +16,7 @@ import com.deepseek.novelvault.ui.components.Ink
 import com.deepseek.novelvault.ui.components.InkIcon
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
@@ -96,7 +97,6 @@ fun SettingsScreen(
     onOpenTags: () -> Unit = {},
     section: SettingsSectionPage = SettingsSectionPage.HOME,
     onBackup: () -> Unit = {},
-    onGitHub: () -> Unit = {},
     closeSection: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -134,7 +134,7 @@ fun SettingsScreen(
             try {
                 val payload = if (csv) viewModel.exportCsv() else viewModel.exportJson()
                 writeText(context, uri, payload.text)
-                val name = if (csv) csvFileName else jsonFileName
+                val name = displayName(context, uri)
                 notify(context.getString(R.string.settings_export_done, payload.novelCount, name))
             } catch (error: Exception) {
                 notify(context.getString(R.string.settings_export_failed, error.message.orEmpty()))
@@ -143,13 +143,13 @@ fun SettingsScreen(
     }
 
     val jsonExporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/json"),
+        contract = LocalExport("application/json"),
     ) { uri -> uri?.let { export(it, csv = false) } }
     val csvExporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv"),
+        contract = LocalExport("text/csv"),
     ) { uri -> uri?.let { export(it, csv = true) } }
     val importer = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
+        contract = LocalImport(),
     ) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         scope.launch {
@@ -180,7 +180,7 @@ fun SettingsScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (section != SettingsSectionPage.HOME) {
                 com.deepseek.novelvault.ui.components.PaperHeader(
-                    if (section == SettingsSectionPage.BACKUP) "数据与备份" else "GitHub 备份", closeSection)
+                    "本地导入与导出", closeSection)
             }
             LazyColumn(
                 modifier = Modifier
@@ -236,10 +236,9 @@ fun SettingsScreen(
                     }
 
                     item { SettingsSection(stringResource(R.string.settings_group_data)) }
-                    item { SettingsRow("导入与导出", onBackup, value = "JSON / CSV") }
-                    item { SettingsRow("GitHub 备份", onGitHub, value = "私密仓库") }
+                    item { SettingsRow("本地导入与导出", onBackup, value = "JSON / CSV") }
                     item { SettingsRow(stringResource(R.string.settings_check_data), { showDataCheck = true }, value = stringResource(R.string.settings_check_data_hint)) }
-                } else if (section == SettingsSectionPage.BACKUP) {
+                } else {
                     item { SettingsSection("本地导出") }
                     item {
                         SettingsRow(
@@ -263,23 +262,13 @@ fun SettingsScreen(
                             onClick = { importer.launch(arrayOf("application/json")) },
                         )
                     }
-                    item { SettingsRow("GitHub 备份", onGitHub, value = "私密仓库") }
-                    item { Text("备份仅保留封面网址，换机后需联网重新下载。", style = paperMetaStyle(), color = colors.textSecondary) }
-                } else {
                     item {
-                        GitHubSyncSection(
-                            onRestoreReady = { document, preview, label ->
-                                // 复用文件导入的预览对话框：三策略与导入结果一致（docs/03 §11/§12）。
-                                importState = ImportUi(
-                                    fileName = label,
-                                    document = document,
-                                    preview = preview,
-                                    strategy = ImportStrategy.SKIP,
-                                )
-                            },
+                        Text(
+                            "换机时请先导出 JSON，再把文件复制到新设备导入。CSV 仅供表格查看。备份包含封面网址，恢复后需联网下载封面。",
+                            style = paperMetaStyle(), color = colors.textSecondary,
+                            modifier = Modifier.padding(vertical = 12.dp),
                         )
                     }
-
                 }
                 if (section == SettingsSectionPage.HOME) {
                     item { SettingsSection(stringResource(R.string.settings_group_about)) }
@@ -426,9 +415,9 @@ private fun SettingsRow(
             "默认书架" -> Ink.GRID
             "来源管理" -> Ink.FOLDER
             "标签管理" -> Ink.TAG
-            "导入与导出", "导出 JSON", "导出 CSV" -> Ink.FILE
-            "导入数据" -> Ink.FOLDER
-            "GitHub 备份", "检查更新" -> Ink.CLOUD
+            "本地导入与导出", "导出 JSON", "导出 CSV" -> Ink.FILE
+            "导入 JSON" -> Ink.FOLDER
+            "检查更新" -> Ink.CLOUD
             "检查数据" -> Ink.BATCH
             "关于书迹" -> Ink.SHELF
             else -> null
@@ -630,6 +619,16 @@ private fun fontLabel(scale: FontScale): Int = when (scale) {
     FontScale.LARGE -> R.string.settings_font_large
 }
 
+private class LocalExport(mime: String) : ActivityResultContracts.CreateDocument(mime) {
+    override fun createIntent(context: Context, input: String): Intent =
+        super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+}
+
+private class LocalImport : ActivityResultContracts.OpenDocument() {
+    override fun createIntent(context: Context, input: Array<String>): Intent =
+        super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+}
+
 private suspend fun writeText(context: Context, uri: Uri, text: String) = withContext(Dispatchers.IO) {
     context.contentResolver.openOutputStream(uri)?.use { stream ->
         stream.write(text.toByteArray(Charsets.UTF_8))
@@ -652,4 +651,4 @@ private fun displayName(context: Context, uri: Uri): String {
         }
     return uri.lastPathSegment ?: "backup.json"
 }
-enum class SettingsSectionPage { HOME, BACKUP, GITHUB }
+enum class SettingsSectionPage { HOME, BACKUP }

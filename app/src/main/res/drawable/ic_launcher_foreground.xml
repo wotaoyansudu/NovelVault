@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 自适应图标前景：一本摊开的书（书迹）。安全区按 108dp 画布中心 66dp 设计。 -->
+<!-- 书道 04。原图 128 × 128，外围为自适应图标留出裁切空间。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path android:fillColor="#F6D8A8"
-        android:pathData="M27,39 Q42,36 54,44 Q66,36 81,39 L81,71 Q66,68 54,76 Q42,68 27,71 Z" />
-    <path android:fillColor="#FFF7E7"
-        android:pathData="M30,34 Q42,32 53,40 L53,72 Q42,64 30,66 Z M55,40 Q66,32 78,34 L78,66 Q66,64 55,72 Z" />
-    <path android:fillColor="#A53D25"
-        android:pathData="M64,36 L71,34 L71,53 L67.5,50 L64,54 Z M35,52 L45,54 L45,63 L35,61 Z" />
-    <path android:fillColor="#FFF7E7" android:pathData="M37,55 L43,56 L43,57 L40,56.5 L40,60 L39,60 L39,56.5 L37,56 Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="192" android:viewportHeight="192">
+    <group android:translateX="32" android:translateY="32">
+        <group>
+
+            <path android:fillColor="#A93E30"
+                android:pathData="M20 33Q47 34 64 48Q81 34 108 33V80Q84 80 64 94Q44 80 20 80Z M56 29a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" />
+            <path android:strokeColor="#A93E30" android:strokeWidth="3.6"
+                android:pathData="M16 44V87Q39 87 64 101M112 44V87Q89 87 64 101" />
+        </group>
+        <path android:fillColor="#FFF3DD" android:pathData="M63 47C84 57 23 58 45 73Q63 83 44 85L64 94L82 85C91 77 49 71 58 65C67 60 90 57 65 47Z" />
+        <path android:strokeColor="#AA3826" android:strokeWidth="1.7"
+            android:pathData="M64.00,91.00L64.42,90.79L64.90,90.55L65.35,90.30L65.78,90.06L66.17,89.82L66.60,89.53L67.00,89.25L67.41,88.93L67.77,88.61L68.13,88.26L68.47,87.86L68.74,87.47M68.47,83.71L68.19,83.34L67.83,82.94L67.51,82.61L67.11,82.25L66.73,81.92L66.37,81.63L65.95,81.31L65.55,81.02L65.14,80.73L64.71,80.45L64.32,80.20L63.87,79.91M60.41,77.94L59.96,77.69L59.50,77.45L59.11,77.24L58.65,76.99L58.19,76.75L57.79,76.54L57.33,76.30L56.87,76.06L56.41,75.81L56.02,75.61M52.50,73.64L52.10,73.39L51.66,73.12L51.23,72.84L50.82,72.57L50.42,72.29L50.00,71.98L49.59,71.67L49.21,71.36M47.13,68.08L47.17,67.59L47.32,67.09L47.53,66.67L47.84,66.24L48.16,65.88L48.51,65.56M51.08,63.93L51.46,63.74L51.94,63.52L52.45,63.30L52.90,63.12" />
+    </group>
 </vector>

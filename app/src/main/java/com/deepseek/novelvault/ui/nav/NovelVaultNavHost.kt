@@ -92,16 +92,11 @@ fun NovelVaultNavHost(
                 onAnnual = { navController.popBackStack() })
         }
         composable(SecondaryDestinations.BACKUP) {
-            SettingsScreen(section = SettingsSectionPage.BACKUP, closeSection = { navController.popBackStack() },
-                onGitHub = { navController.navigate(SecondaryDestinations.GITHUB) })
-        }
-        composable(SecondaryDestinations.GITHUB) {
-            SettingsScreen(section = SettingsSectionPage.GITHUB, closeSection = { navController.popBackStack() })
+            SettingsScreen(section = SettingsSectionPage.BACKUP, closeSection = { navController.popBackStack() })
         }
         composable(TopLevelDestination.Settings.route) {
             SettingsScreen(
                 onBackup = { navController.navigate(SecondaryDestinations.BACKUP) },
-                onGitHub = { navController.navigate(SecondaryDestinations.GITHUB) },
                 // 内容组两个入口：真实跳转管理页（t21），返回键回设置。
                 onOpenSources = { navController.navigate(SecondaryDestinations.MANAGE_SOURCES) },
                 onOpenTags = { navController.navigate(SecondaryDestinations.MANAGE_TAGS) },

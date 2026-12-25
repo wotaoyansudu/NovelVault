@@ -44,7 +44,7 @@ internal fun UpdateDialog(close: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("书迹  " + BuildConfig.VERSION_NAME)
-                Text("填写书迹的公开 GitHub 发布仓库，检查时自动保存。请勿填写私人备份仓库。")
+                Text("填写书迹的公开 GitHub 发布仓库，检查时自动保存。检查更新不会上传书架数据。")
                 OutlinedTextField(
                     value = input, enabled = !busy, singleLine = true,
                     onValueChange = { input = it; apk = null; ready = false; message = "" },
