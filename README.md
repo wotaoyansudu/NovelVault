@@ -27,7 +27,7 @@
 
 ## 安装与更新
 
-**[下载书迹 2.0.9 正式版 APK](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.9/NovelVault-2.0.9-release.apk)** · [SHA-256 校验文件](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.9/NovelVault-2.0.9-release.apk.sha256) · [发布说明](https://github.com/wotaoyansudu/NovelVault/releases/tag/v2.0.9)
+**[下载书迹 2.0.10 正式版 APK](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.10/NovelVault-2.0.10-release.apk)** · [SHA-256 校验文件](https://github.com/wotaoyansudu/NovelVault/releases/download/v2.0.10/NovelVault-2.0.10-release.apk.sha256) · [发布说明](https://github.com/wotaoyansudu/NovelVault/releases/tag/v2.0.10)
 
 升级前建议导出 JSON 备份，再下载 APK 覆盖安装，无需卸载旧版。
 
