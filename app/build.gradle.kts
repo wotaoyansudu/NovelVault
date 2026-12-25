@@ -26,8 +26,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // 纸墨书房 2.0，保留原应用 ID 与签名以支持覆盖安装。
-        versionCode = 14
-        versionName = "2.0.10"
+        versionCode = 15
+        versionName = "2.0.11"
     }
 
     signingConfigs {

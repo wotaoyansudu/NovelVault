@@ -97,6 +97,7 @@ fun SettingsScreen(
     onOpenTags: () -> Unit = {},
     section: SettingsSectionPage = SettingsSectionPage.HOME,
     onBackup: () -> Unit = {},
+    onGitHub: () -> Unit = {},
     closeSection: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -180,7 +181,7 @@ fun SettingsScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (section != SettingsSectionPage.HOME) {
                 com.deepseek.novelvault.ui.components.PaperHeader(
-                    "本地导入与导出", closeSection)
+                    if (section == SettingsSectionPage.BACKUP) "本地导入与导出" else "GitHub 备份", closeSection)
             }
             LazyColumn(
                 modifier = Modifier
@@ -237,8 +238,9 @@ fun SettingsScreen(
 
                     item { SettingsSection(stringResource(R.string.settings_group_data)) }
                     item { SettingsRow("本地导入与导出", onBackup, value = "JSON / CSV") }
+                    item { SettingsRow("GitHub 备份", onGitHub, value = "私密仓库") }
                     item { SettingsRow(stringResource(R.string.settings_check_data), { showDataCheck = true }, value = stringResource(R.string.settings_check_data_hint)) }
-                } else {
+                } else if (section == SettingsSectionPage.BACKUP) {
                     item { SettingsSection("本地导出") }
                     item {
                         SettingsRow(
@@ -269,6 +271,21 @@ fun SettingsScreen(
                             modifier = Modifier.padding(vertical = 12.dp),
                         )
                     }
+                } else {
+                    item {
+                        GitHubSyncSection(
+                            onRestoreReady = { document, preview, label ->
+                                // 复用文件导入的预览对话框：三策略与导入结果一致（docs/03 §11/§12）。
+                                importState = ImportUi(
+                                    fileName = label,
+                                    document = document,
+                                    preview = preview,
+                                    strategy = ImportStrategy.SKIP,
+                                )
+                            },
+                        )
+                    }
+
                 }
                 if (section == SettingsSectionPage.HOME) {
                     item { SettingsSection(stringResource(R.string.settings_group_about)) }
@@ -417,7 +434,7 @@ private fun SettingsRow(
             "标签管理" -> Ink.TAG
             "本地导入与导出", "导出 JSON", "导出 CSV" -> Ink.FILE
             "导入 JSON" -> Ink.FOLDER
-            "检查更新" -> Ink.CLOUD
+            "GitHub 备份", "检查更新" -> Ink.CLOUD
             "检查数据" -> Ink.BATCH
             "关于书迹" -> Ink.SHELF
             else -> null
@@ -651,4 +668,4 @@ private fun displayName(context: Context, uri: Uri): String {
         }
     return uri.lastPathSegment ?: "backup.json"
 }
-enum class SettingsSectionPage { HOME, BACKUP }
+enum class SettingsSectionPage { HOME, BACKUP, GITHUB }

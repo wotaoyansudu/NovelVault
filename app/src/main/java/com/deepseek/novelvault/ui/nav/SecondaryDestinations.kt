@@ -3,6 +3,7 @@ package com.deepseek.novelvault.ui.nav
 /** 二级页路由（不占底栏）。来源页由书架「按来源浏览」入口进入（入口在 M2/t3 实现）。 */
 object SecondaryDestinations {
     const val BACKUP = "settings/backup"
+    const val GITHUB = "settings/github"
     const val ANNUAL = "stats/annual"
     const val SOURCE: String = "source"
 

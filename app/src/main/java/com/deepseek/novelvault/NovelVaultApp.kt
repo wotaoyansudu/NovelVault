@@ -1,7 +1,6 @@
 package com.deepseek.novelvault
 
 import android.app.Application
-import androidx.core.content.edit
 import android.net.ConnectivityManager
 import android.net.Network
 import android.util.Log
@@ -30,22 +29,8 @@ class NovelVaultApp : Application() {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // 旧版专用的同步配置和加密密钥。保留书架、封面及独立的更新源。
-    private fun removeLegacyBackupCredentials() {
-        val migration = getSharedPreferences("local_migrations", MODE_PRIVATE)
-        if (migration.getBoolean("removed_sync", false)) return
-        runCatching {
-            check(deleteSharedPreferences("sync_prefs"))
-            val store = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-            val alias = "novelvault_github_token"
-            if (store.containsAlias(alias)) store.deleteEntry(alias)
-            migration.edit { putBoolean("removed_sync", true) }
-        }.onFailure { Log.w(TAG, "Legacy backup cleanup deferred") }
-    }
-
     override fun onCreate() {
         super.onCreate()
-        applicationScope.launch { removeLegacyBackupCredentials() }
         val covers = CoverSync(database.coverDao(), coverStore)
         val connectivity = getSystemService(ConnectivityManager::class.java)
         // 与 Application 同生命周期。恢复联网后重新尝试未下载的封面。
